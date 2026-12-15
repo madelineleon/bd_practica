@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gestión de Personal</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 24px;
+      background-color: #fff0f6;
+      color: #2b1922;
+    }
+    h1, h2 {
+      color: #9d174d;
+      margin-bottom: 12px;
+    }
+    .error {
+      background: #ffe3e3;
+      color: #a61e4d;
+      padding: 10px 14px;
+      border-radius: 6px;
+      margin-bottom: 16px;
+    }
+    form {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 10px;
+      background: #ffffff;
+      padding: 16px;
+      border-radius: 8px;
+      margin-bottom: 24px;
+      box-shadow: 0 2px 6px rgba(157, 23, 77, 0.12);
+    }
+    input, select, button {
+      padding: 8px 10px;
+      border: 1px solid #f3a8c8;
+      border-radius: 5px;
+      font-size: 14px;
+      background: #fff;
+    }
+    button {
+      grid-column: 1 / -1;
+      background: #db2777;
+      color: #ffffff;
+      border: none;
+      cursor: pointer;
+      font-weight: bold;
+    }
+    button:hover {
+      background: #be185d;
+    }
+    .tabla-wrap {
+      overflow-x: auto;
+      background: #ffffff;
+      border-radius: 8px;
+      box-shadow: 0 2px 6px rgba(157, 23, 77, 0.12);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    th, td {
+      padding: 10px 12px;
+      border-bottom: 1px solid #fce7f3;
+      text-align: left;
+      font-size: 14px;
+      white-space: nowrap;
+    }
+    th {
+      background: #fbcfe8;
+      color: #831843;
+    }
+  </style>
+</head>
+<body>
+  <h1>Registro de Personal</h1>
+
+  <% if (error) { %>
+    <div class="error"><%= error %></div>
+  <% } %>
+
+  <form action="/personal" method="POST">
+    <input type="text" name="cedula" placeholder="Cédula" required />
+    <input type="text" name="nombres" placeholder="Nombres" required />
+    <input type="text" name="apellidos" placeholder="Apellidos" required />
+    <input type="text" name="ciudad" placeholder="Ciudad" required />
+    <input type="text" name="telefono" placeholder="Teléfono" required />
+    <select name="sexo" required>
+      <option value="">Sexo...</option>
+      <option value="Masculino">Masculino</option>
+      <option value="Femenino">Femenino</option>
+    </select>
+    <input type="email" name="email" placeholder="Correo electrónico" required />
+    <input type="date" name="fechanac" required />
+    <input type="number" step="0.01" name="salario" placeholder="Salario" required />
+    <input type="text" name="profesion" placeholder="Profesión" required />
+    <button type="submit">Guardar registro</button>
+  </form>
+
+  <h2>Listado guardado</h2>
+  <div class="tabla-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Cédula</th>
+          <th>Nombres</th>
+          <th>Apellidos</th>
+          <th>Ciudad</th>
+          <th>Teléfono</th>
+          <th>Sexo</th>
+          <th>Email</th>
+          <th>Fecha Nac.</th>
+          <th>Salario</th>
+          <th>Profesión</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% if (registros.length === 0) { %>
+          <tr>
+            <td colspan="11">No hay registros todavía.</td>
+          </tr>
+        <% } else { %>
+          <% registros.forEach((fila) => { %>
+            <tr>
+              <td><%= fila.id %></td>
+              <td><%= fila.cedula %></td>
+              <td><%= fila.nombres %></td>
+              <td><%= fila.apellidos %></td>
+              <td><%= fila.ciudad %></td>
+              <td><%= fila.telefono %></td>
+              <td><%= fila.sexo %></td>
+              <td><%= fila.email %></td>
+              <td><%= fila.fechanac ? new Date(fila.fechanac).toISOString().slice(0, 10) : '' %></td>
+              <td><%= fila.salario %></td>
+              <td><%= fila.profesion %></td>
+            </tr>
+          <% }) %>
+        <% } %>
+      </tbody>
+    </table>
+  </div>
+</body>
+</html>
